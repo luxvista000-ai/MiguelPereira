@@ -315,7 +315,7 @@ export const Modal = ({ isOpen, onClose, title, children }: { isOpen: boolean; o
         <div className="absolute top-0 left-0 w-full h-1 bg-gold" />
         <div className="flex justify-between items-center mb-8">
           <h3 className="text-2xl font-bold font-display uppercase tracking-widest text-gold">{title}</h3>
-          <button onClick={onClose} className="text-paper/40 hover:text-paper transition-colors text-sm uppercase tracking-widest font-bold">Fechar</button>
+          <span role="button" onClick={onClose} className="cursor-pointer text-paper/40 hover:text-paper transition-colors text-sm uppercase tracking-widest font-bold">Fechar</span>
         </div>
         <div className="text-paper/60 leading-relaxed max-h-[60vh] overflow-y-auto pr-4 custom-scrollbar">
           {children}

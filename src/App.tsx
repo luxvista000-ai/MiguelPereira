@@ -318,9 +318,9 @@ export default function App() {
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8 opacity-40 text-[10px] uppercase tracking-widest font-display font-semibold">
           <div>© 2026 Miguel Pereira. Todos os Direitos Reservados.</div>
           <div className="flex gap-8">
-            <button onClick={() => setActiveModal('privacy')} className="hover:text-gold transition-colors">Política de Privacidade</button>
-            <button onClick={() => setActiveModal('terms')} className="hover:text-gold transition-colors">Termos de Serviço</button>
-            <button onClick={() => setActiveModal('support')} className="hover:text-gold transition-colors">Suporte VIP</button>
+            <span role="button" onClick={() => setActiveModal('privacy')} className="cursor-pointer hover:text-gold transition-colors">Política de Privacidade</span>
+            <span role="button" onClick={() => setActiveModal('terms')} className="cursor-pointer hover:text-gold transition-colors">Termos de Serviço</span>
+            <span role="button" onClick={() => setActiveModal('support')} className="cursor-pointer hover:text-gold transition-colors">Suporte VIP</span>
           </div>
           <div>Apenas para Maiores de 18 Anos • Joga com Responsabilidade</div>
         </div>
