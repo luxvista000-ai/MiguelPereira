@@ -136,17 +136,9 @@ export const LiveIndicator = () => (
 );
 
 export const PremiumBackground = () => {
-  const { scrollYProgress } = useScroll();
-  const y1 = useTransform(scrollYProgress, [0, 1], [0, -120]);
-  const y2 = useTransform(scrollYProgress, [0, 1], [0, -60]);
-  const y3 = useTransform(scrollYProgress, [0, 1], [0, -180]);
-
   return (
     <div className="fixed inset-0 -z-10 overflow-hidden pointer-events-none bg-ink">
-      {/* Deep Gradient Base */}
       <div className="absolute inset-0 bg-gradient-to-b from-ink via-[#080808] to-ink" />
-
-      {/* Technical Grid Overlay */}
       <div 
         className="absolute inset-0 opacity-[0.03]" 
         style={{ 
@@ -154,118 +146,10 @@ export const PremiumBackground = () => {
           backgroundSize: '80px 80px'
         }} 
       />
-
-      {/* Cinematic Soft Blobs with Parallax */}
-      <motion.div
-        style={{ y: y1 }}
-        animate={{
-          x: [0, 100, 0],
-          y: [0, 50, 0],
-          scale: [1, 1.15, 1],
-        }}
-        transition={{
-          duration: 30,
-          repeat: Infinity,
-          ease: "easeInOut",
-        }}
-        className="absolute -top-[20%] -left-[15%] w-[80%] h-[80%] bg-gold/5 blur-[160px] rounded-full"
-      />
-      
-      <motion.div
-        style={{ y: y2 }}
-        animate={{
-          x: [0, -80, 0],
-          y: [0, 100, 0],
-          scale: [1, 1.1, 1],
-        }}
-        transition={{
-          duration: 35,
-          repeat: Infinity,
-          ease: "easeInOut",
-        }}
-        className="absolute top-[15%] -right-[20%] w-[70%] h-[70%] bg-gold/3 blur-[140px] rounded-full"
-      />
-
-      <motion.div
-        style={{ y: y3 }}
-        animate={{
-          x: [0, 60, 0],
-          y: [0, -80, 0],
-        }}
-        transition={{
-          duration: 28,
-          repeat: Infinity,
-          ease: "easeInOut",
-        }}
-        className="absolute -bottom-[20%] left-[20%] w-[60%] h-[60%] bg-gold/4 blur-[180px] rounded-full"
-      />
-
-      {/* Light Streaks (Reflections) */}
-      {[...Array(4)].map((_, i) => (
-        <motion.div
-          key={`streak-${i}`}
-          animate={{
-            x: i % 2 === 0 ? ["-100%", "200%"] : ["200%", "-100%"],
-            opacity: [0, 0.1, 0],
-          }}
-          transition={{
-            duration: 15 + i * 5,
-            repeat: Infinity,
-            ease: "linear",
-            delay: i * 3,
-          }}
-          className={`absolute w-full h-[1px] bg-gradient-to-r from-transparent via-gold/${i % 2 === 0 ? '20' : '10'} to-transparent`}
-          style={{ 
-            top: `${20 + i * 20}%`,
-            transform: `rotate(${i % 2 === 0 ? -15 : 10}deg)`
-          }}
-        />
-      ))}
-
-      {/* Silk-like Soft Motion */}
-      <motion.div
-        animate={{
-          opacity: [0.03, 0.07, 0.03],
-          scale: [1, 1.15, 1],
-        }}
-        transition={{
-          duration: 15,
-          repeat: Infinity,
-          ease: "easeInOut",
-        }}
-        className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(212,175,55,0.08),transparent_80%)]"
-      />
-
-      {/* Floating Particles (Refined Dust) */}
-      <div className="absolute inset-0">
-        {[...Array(30)].map((_, i) => (
-          <motion.div
-            key={`particle-${i}`}
-            initial={{ 
-              x: Math.random() * 100 + "%", 
-              y: Math.random() * 100 + "%",
-              opacity: 0
-            }}
-            animate={{
-              y: [null, "-=120px"],
-              x: [null, i % 2 === 0 ? "+=20px" : "-=20px"],
-              opacity: [0, 0.15, 0],
-            }}
-            transition={{
-              duration: Math.random() * 25 + 25,
-              repeat: Infinity,
-              ease: "easeInOut",
-              delay: Math.random() * 20,
-            }}
-            className={`absolute w-[1px] h-[1px] ${i % 3 === 0 ? 'bg-gold/40' : 'bg-white/20'} rounded-full`}
-          />
-        ))}
-      </div>
-
-      {/* Noise Texture Overlay */}
+      <div className="absolute -top-[20%] -left-[15%] w-[80%] h-[80%] bg-gold/5 blur-[160px] rounded-full" />
+      <div className="absolute top-[15%] -right-[20%] w-[70%] h-[70%] bg-gold/3 blur-[140px] rounded-full" />
+      <div className="absolute -bottom-[20%] left-[20%] w-[60%] h-[60%] bg-gold/4 blur-[180px] rounded-full" />
       <div className="absolute inset-0 opacity-[0.04] mix-blend-overlay pointer-events-none bg-[url('https://grainy-gradients.vercel.app/noise.svg')]" />
-
-      {/* Subtle Vignette */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,transparent_0%,rgba(10,10,10,0.5)_100%)]" />
     </div>
   );
@@ -378,126 +262,35 @@ export const ViralButton = ({
   variant?: "primary" | "outline";
 }) => {
   return (
-    <div className="relative group">
-      {/* Outer Gold Glow Animation */}
-      {variant === "primary" && (
-        <motion.div
-          animate={{
-            opacity: [0.2, 0.5, 0.2],
-            scale: [1, 1.05, 1],
-          }}
-          transition={{
-            duration: 2,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-          className="absolute -inset-1 bg-gold/30 blur-xl rounded-2xl z-0"
-        />
-      )}
-
-      <motion.button
-        onClick={onClick}
-        whileHover={{ scale: 1.02, y: -2 }}
-        whileTap={{ scale: 0.98, y: 4 }}
-        className={`
-          relative z-10 px-8 py-4 rounded-2xl font-display font-bold uppercase tracking-widest text-sm
-          transition-all duration-200 flex items-center justify-center gap-3 overflow-hidden
-          ${variant === "primary" 
-            ? "bg-[#121212] text-gold border-b-4 border-black shadow-[0_10px_30px_rgba(0,0,0,0.5)]" 
-            : "bg-[#2a2a2a] text-gold border-b-4 border-black/50 shadow-[0_5px_15px_rgba(0,0,0,0.3)] hover:bg-[#333]"
-          }
-          ${className}
-        `}
-      >
-        {/* 3D Top Highlight */}
-        <div className="absolute inset-x-0 top-0 h-px bg-white/10 z-10" />
-
-        {/* Internal Subtle Glow (Primary only) */}
-        {variant === "primary" && (
-          <motion.div 
-            animate={{
-              opacity: [0.1, 0.3, 0.1],
-            }}
-            transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute inset-0 bg-gold/10 blur-xl"
-          />
-        )}
-
-        <span className="relative z-20 flex items-center gap-3">
-          {children}
-        </span>
-      </motion.button>
-    </div>
+    <button
+      onClick={onClick}
+      className={`
+        relative z-10 px-8 py-4 rounded-2xl font-display font-bold uppercase tracking-widest text-sm
+        transition-all duration-200 flex items-center justify-center gap-3 overflow-hidden
+        active:scale-95
+        ${variant === "primary" 
+          ? "bg-[#121212] text-gold border-b-4 border-black shadow-[0_10px_30px_rgba(0,0,0,0.5)] hover:bg-black" 
+          : "bg-[#2a2a2a] text-gold border-b-4 border-black/50 shadow-[0_5px_15px_rgba(0,0,0,0.3)] hover:bg-[#333]"
+        }
+        ${className}
+      `}
+    >
+      <div className="absolute inset-x-0 top-0 h-px bg-white/10 z-10" />
+      <span className="relative z-20 flex items-center gap-3">
+        {children}
+      </span>
+    </button>
   );
 };
 
 export const AnimatedLogo = ({ className = "" }: { className?: string }) => {
   return (
     <div className={`relative flex items-center justify-center ${className}`}>
-      {/* Outer Rotating Ring */}
-      <motion.div
-        animate={{ rotate: 360 }}
-        transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
-        className="absolute inset-0 rounded-xl border border-gold/30"
-      />
-      
-      {/* Pulsing Background Glow */}
-      <motion.div
-        animate={{
-          scale: [1, 1.2, 1],
-          opacity: [0.3, 0.6, 0.3],
-        }}
-        transition={{
-          duration: 3,
-          repeat: Infinity,
-          ease: "easeInOut"
-        }}
-        className="absolute inset-1 bg-gold/20 blur-md rounded-lg"
-      />
-
-      {/* Main Icon Container */}
-      <motion.div 
-        animate={{
-          y: [0, -2, 0],
-        }}
-        transition={{
-          duration: 4,
-          repeat: Infinity,
-          ease: "easeInOut"
-        }}
-        className="relative w-10 h-10 rounded-xl bg-gold flex items-center justify-center shadow-[0_0_20px_rgba(212,175,55,0.4)] overflow-hidden"
-      >
+      <div className="absolute inset-0 rounded-xl border border-gold/30" />
+      <div className="absolute inset-1 bg-gold/20 blur-md rounded-lg" />
+      <div className="relative w-10 h-10 rounded-xl bg-gold flex items-center justify-center shadow-[0_0_20px_rgba(212,175,55,0.4)] overflow-hidden">
         <Zap className="w-6 h-6 text-ink fill-current relative z-10" />
-        
-        {/* Periodic Shine Sweep */}
-        <motion.div
-          animate={{
-            x: ["-100%", "200%"],
-          }}
-          transition={{
-            duration: 1.5,
-            repeat: Infinity,
-            ease: "easeInOut",
-            repeatDelay: 4
-          }}
-          className="absolute inset-0 bg-gradient-to-r from-transparent via-white/60 to-transparent -skew-x-12"
-        />
-      </motion.div>
-
-      {/* Orbiting Particle */}
-      <motion.div
-        animate={{
-          rotate: [0, 360],
-        }}
-        transition={{
-          duration: 4,
-          repeat: Infinity,
-          ease: "linear"
-        }}
-        className="absolute inset-0 pointer-events-none"
-      >
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-1.5 h-1.5 bg-gold rounded-full shadow-[0_0_10px_#D4AF37]" />
-      </motion.div>
+      </div>
     </div>
   );
 };
