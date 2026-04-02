@@ -32,6 +32,12 @@ export default function App() {
 
   const handleTelegramJoin = () => {
     setIsRedirecting(true);
+    
+    // Register Lead on Meta Pixel
+    if (typeof (window as any).fbq === 'function') {
+      (window as any).fbq('track', 'Lead');
+    }
+
     setTimeout(() => {
       window.open('https://t.me/MiguelPereirapriv', '_blank');
       setIsRedirecting(false);
